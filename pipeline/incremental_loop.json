@@ -342,12 +342,12 @@
 					{
 						"schema": "dbo",
 						"table": "DimDate",
-						"cdc_column": "Updated_at"
+						"cdc_column": "date"
 					},
 					{
 						"schema": "dbo",
 						"table": "FactStream",
-						"cdc_column": "Updated_at"
+						"cdc_column": "stream_timestamp"
 					}
 				]
 			}
