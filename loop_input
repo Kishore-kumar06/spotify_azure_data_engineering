@@ -18,5 +18,10 @@
    "schema":"dbo"
     "table":"DimDate"
     "cdc_column":"Updated_at"
+},
+{
+   "schema":"dbo"
+    "table":"DimFact"
+    "cdc_column":"Updated_at"
 }
 ]
