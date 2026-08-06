@@ -21,7 +21,7 @@
 },
 {
    "schema":"dbo"
-    "table":"DimFact"
+    "table":"FactStream"
     "cdc_column":"Updated_at"
 }
 ]
