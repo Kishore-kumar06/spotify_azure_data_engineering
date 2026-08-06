@@ -8,6 +8,7 @@
 				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
+					"isSequential": true,
 					"activities": [
 						{
 							"name": "azuresql-to-adls_copy1",
@@ -225,7 +226,7 @@
 													{
 														"name": "cdc",
 														"value": {
-															"value": "@activity('max_cdc').output.resultSets[0].rows[0].cdc",
+															"value": "@activity('max_cdc_copy1').output.resultSets[0].rows[0].cdc",
 															"type": "Expression"
 														}
 													}
@@ -318,7 +319,33 @@
 		"parameters": {
 			"loop_input": {
 				"type": "array",
-				"defaultValue": "[   {     \"schema\":\"dbo\"     \"table\":\"DimUser\"     \"cdc_column\":\"Updated_at\" }, {    \"schema\":\"dbo\"     \"table\":\"DimArtist\"     \"cdc_column\":\"Updated_at\" }, {    \"schema\":\"dbo\"     \"table\":\"DimTrack\"     \"cdc_column\":\"Updated_at\" }, {    \"schema\":\"dbo\"     \"table\":\"DimDate\"     \"cdc_column\":\"Updated_at\" }, {    \"schema\":\"dbo\"     \"table\":\"DimFact\"     \"cdc_column\":\"Updated_at\" } ]"
+				"defaultValue": [
+					{
+						"schema": "dbo",
+						"table": "DimUser",
+						"cdc_column": "Updated_at"
+					},
+					{
+						"schema": "dbo",
+						"table": "DimArtist",
+						"cdc_column": "Updated_at"
+					},
+					{
+						"schema": "dbo",
+						"table": "DimTrack",
+						"cdc_column": "Updated_at"
+					},
+					{
+						"schema": "dbo",
+						"table": "DimDate",
+						"cdc_column": "Updated_at"
+					},
+					{
+						"schema": "dbo",
+						"table": "FactStream",
+						"cdc_column": "Updated_at"
+					}
+				]
 			}
 		},
 		"variables": {
