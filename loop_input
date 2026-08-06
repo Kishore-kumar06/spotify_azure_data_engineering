@@ -1,0 +1,22 @@
+[
+  {
+    "schema":"dbo"
+    "table":"DimUser"
+    "cdc_column":"Updated_at"
+},
+{
+   "schema":"dbo"
+    "table":"DimArtist"
+    "cdc_column":"Updated_at"
+},
+{
+   "schema":"dbo"
+    "table":"DimTrack"
+    "cdc_column":"Updated_at"
+},
+{
+   "schema":"dbo"
+    "table":"DimDate"
+    "cdc_column":"Updated_at"
+}
+]
