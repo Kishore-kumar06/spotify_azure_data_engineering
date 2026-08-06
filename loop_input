@@ -17,7 +17,7 @@
 {
    "schema":"dbo",
     "table":"DimDate",
-    "cdc_column":"Updated_at"
+    "cdc_column":"date"
 },
 {
    "schema":"dbo",
