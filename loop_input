@@ -22,6 +22,6 @@
 {
    "schema":"dbo",
     "table":"FactStream",
-    "cdc_column":"Updated_at"
+    "cdc_column":"stream_timestamp"
 }
 ]
