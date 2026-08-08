@@ -65,6 +65,34 @@ df_user.writeStream.format("delta")\
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ### DimArtist
+
+# COMMAND ----------
+
+df_artist = spark.readStream.format("cloudFiles")\
+    .option("cloudFiles.format","parquet")\
+    .option("cloudFiles.schemaLocation","abfss://silver@projectazureadls.dfs.core.windows.net/DimArtist/checkpoint")\
+    .load("abfss://bronze@projectazureadls.dfs.core.windows.net/DimArtist")
+
+# COMMAND ----------
+
+db_obj = Reusable()
+df_artist = db_obj.dropDuplicates(df_artist, ['artist_id'])
+df_artist = Reusable.dropColumns(df_artist,['_rescued_data'])
+
+# COMMAND ----------
+
+df_artist.writeStream.format("delta")\
+    .outputMode("append")\
+    .option("checkpointLocation", "abfss://silver@projectazureadls.dfs.core.windows.net/DimArtist/checkpoint")\
+    .trigger(once=True)\
+    .option("path","abfss://silver@projectazureadls.dfs.core.windows.net/DimAtist/data")\
+    .toTable("spotify_project_catalog.silver_schema.DimArtist")
+
+
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ### DimTrack
 
 # COMMAND ----------
