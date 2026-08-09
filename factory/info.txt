@@ -1,0 +1,5 @@
+selected resource name:		incremental_loop
+selected resource type:		pipeline
+factory name:			project-azure-adf
+factory location:		centralindia
+time of download (UTC):		Sat, 08 Aug 2026 10:03:36 GMT
